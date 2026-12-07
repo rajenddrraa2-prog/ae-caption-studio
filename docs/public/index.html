@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AE Caption Studio — Auto Captions &amp; Effects</title>
+  <link rel="stylesheet" href="/fonts.css" />
+  <link rel="stylesheet" href="/public/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon">AE</div>
+      <div>
+        <div class="brand-title">AE Caption Studio</div>
+        <div class="brand-sub">Auto-Captions · AE Effects · No Watermark</div>
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <select id="video-select" class="select-input" title="Select video"></select>
+
+      <label class="btn btn-secondary upload-btn">
+        <input id="file-input" type="file" accept="video/mp4,video/quicktime,video/webm,video/*" hidden />
+        Upload Video
+      </label>
+
+      <div class="transcribe-group">
+        <select id="lang-select" class="select-input select-compact" title="Speech language">
+          <option value="auto" selected>Auto Detect (Original)</option>
+          <option value="en">English (Keep Audio)</option>
+          <option value="translate">Translate to English</option>
+        </select>
+        <select id="maxwords-select" class="select-input select-compact" title="Words per caption">
+          <option value="2">1-2 Words (Fast)</option>
+          <option value="3" selected>2-3 Words (AE)</option>
+          <option value="5">4-5 Words (Line)</option>
+        </select>
+        <label class="toggle compact-toggle" title="Filter heavy background noise before transcribing">
+          <input id="ctrl-speechBoost" type="checkbox" /> Noise Filter
+        </label>
+        <label class="toggle compact-toggle" title="Automatically generate captions right after uploading a video">
+          <input id="ctrl-autoOnUpload" type="checkbox" checked /> Auto on Upload
+        </label>
+        <button id="btn-transcribe" class="btn btn-accent">⚡ Auto-Generate Captions</button>
+      </div>
+
+      <button id="btn-export" class="btn btn-primary">Export MP4</button>
+    </div>
+  </header>
+
+  <div id="status-banner" class="status-banner hidden">
+    <div class="status-info">
+      <span id="status-text">Working...</span>
+      <span id="status-pct">0%</span>
+    </div>
+    <div class="progress-track">
+      <div id="progress-fill" class="progress-fill" style="width: 0%"></div>
+    </div>
+    <a id="download-link" class="btn btn-success hidden" download>Download Captioned MP4</a>
+  </div>
+
+  <main class="workspace">
+    <!-- LEFT: TEMPLATES, EFFECTS & CUSTOMIZATION -->
+    <aside class="panel panel-left">
+      <div class="tabs tabs-3">
+        <button class="tab active" data-tab="templates">Templates</button>
+        <button class="tab" data-tab="effects">Effects</button>
+        <button class="tab" data-tab="customize">Style</button>
+      </div>
+
+      <div id="tab-templates" class="tab-body active">
+        <p class="panel-hint">Pick an After Effects preset, then tweak animations, video effects, or colors.</p>
+        <div id="template-list" class="template-list"></div>
+      </div>
+
+      <div id="tab-effects" class="tab-body">
+        <div class="custom-header">
+          <span>After Effects Presets</span>
+          <button id="btn-reset-effects" class="btn-link">Reset preset</button>
+        </div>
+
+        <div class="control-group">
+          <div class="group-title">Caption Animation Effects</div>
+          <label class="field">
+            <span>Entrance Animation</span>
+            <select id="ctrl-entranceEffect" class="select-input"></select>
+          </label>
+          <label class="field">
+            <span>Active Word Effect</span>
+            <select id="ctrl-wordEffect" class="select-input"></select>
+          </label>
+          <div class="toggle-row">
+            <label class="toggle"><input id="ctrl-impactShake" type="checkbox" /> Impact Shake</label>
+            <label class="toggle"><input id="ctrl-motionBlur" type="checkbox" /> Motion Blur</label>
+          </div>
+          <div class="toggle-row">
+            <label class="toggle"><input id="ctrl-kineticTilt" type="checkbox" /> Kinetic Tilt</label>
+            <label class="toggle"><input id="ctrl-showSpeakerPill" type="checkbox" /> Speaker Badge</label>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <div class="group-title">Video &amp; Camera Effects</div>
+          <label class="field">
+            <span>Color Grade Look</span>
+            <select id="ctrl-colorGrade" class="select-input"></select>
+          </label>
+          <label class="field">
+            <span>Cinematic Vignette <strong id="val-vignette">0.35</strong></span>
+            <input id="ctrl-vignette" type="range" min="0" max="0.9" step="0.05" />
+          </label>
+          <div class="toggle-row">
+            <label class="toggle"><input id="ctrl-cameraPulse" type="checkbox" /> Beat Zoom Pulse</label>
+            <label class="toggle"><input id="ctrl-sharpen" type="checkbox" /> Crisp Sharpen</label>
+          </div>
+        </div>
+      </div>
+
+      <div id="tab-customize" class="tab-body">
+        <div class="custom-header">
+          <span>Typography &amp; Colors</span>
+          <button id="btn-reset-style" class="btn-link">Reset preset</button>
+        </div>
+
+        <div class="control-group">
+          <div class="group-title">Typography</div>
+          <label class="field">
+            <span>Font Family</span>
+            <select id="ctrl-fontFamily" class="select-input"></select>
+          </label>
+          <label class="field">
+            <span>Font Size <strong id="val-fontSize">76px</strong></span>
+            <input id="ctrl-fontSize" type="range" min="44" max="108" step="2" />
+          </label>
+          <label class="field">
+            <span>Letter Spacing <strong id="val-letterSpacing">-0.02em</strong></span>
+            <input id="ctrl-letterSpacing" type="range" min="-0.06" max="0.12" step="0.01" />
+          </label>
+          <div class="toggle-row">
+            <label class="toggle"><input id="ctrl-uppercase" type="checkbox" /> Uppercase</label>
+            <label class="toggle"><input id="ctrl-italicActive" type="checkbox" /> Italic Active</label>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <div class="group-title">Colors &amp; Glow</div>
+          <div class="color-grid">
+            <label class="color-field"><span>Base</span><input id="ctrl-baseColor" type="color" /></label>
+            <label class="color-field"><span>Active</span><input id="ctrl-activeColor" type="color" /></label>
+            <label class="color-field"><span>Highlight</span><input id="ctrl-highlightColor" type="color" /></label>
+            <label class="color-field"><span>Stroke</span><input id="ctrl-strokeColor" type="color" /></label>
+          </div>
+          <label class="field">
+            <span>Stroke Width <strong id="val-strokeWidth">16px</strong></span>
+            <input id="ctrl-strokeWidth" type="range" min="0" max="28" step="1" />
+          </label>
+          <label class="field">
+            <span>3D Shadow Depth <strong id="val-shadowDepth">7px</strong></span>
+            <input id="ctrl-shadowDepth" type="range" min="0" max="16" step="1" />
+          </label>
+          <label class="field">
+            <span>Neon Glow <strong id="val-glowIntensity">0.90</strong></span>
+            <input id="ctrl-glowIntensity" type="range" min="0" max="1.6" step="0.05" />
+          </label>
+          <label class="field">
+            <span>Backdrop Scrim <strong id="val-scrimOpacity">0.54</strong></span>
+            <input id="ctrl-scrimOpacity" type="range" min="0" max="0.9" step="0.02" />
+          </label>
+        </div>
+
+        <div class="control-group">
+          <div class="group-title">Layout &amp; Physics</div>
+          <label class="field">
+            <span>Vertical Position <strong id="val-positionY">79%</strong></span>
+            <input id="ctrl-positionY" type="range" min="15" max="88" step="1" />
+          </label>
+          <label class="field">
+            <span>Spring Bounce <strong id="val-bounceStrength">1.00</strong></span>
+            <input id="ctrl-bounceStrength" type="range" min="0" max="1.6" step="0.05" />
+          </label>
+          <label class="field">
+            <span>Speaker Badge Style</span>
+            <select id="ctrl-pillStyle" class="select-input">
+              <option value="outline">Outline Pill</option>
+              <option value="solid">Solid Pill</option>
+            </select>
+          </label>
+        </div>
+      </div>
+    </aside>
+
+    <!-- CENTER: LIVE VIDEO STAGE -->
+    <section class="stage-column">
+      <div class="stage-frame">
+        <div id="video-wrapper" class="video-wrapper">
+          <video id="video-player" playsinline preload="metadata"></video>
+          <div id="vignette-overlay" class="vignette-overlay"></div>
+          <div id="caption-overlay" class="caption-overlay">
+            <div id="caption-stage" class="caption-stage"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="transport-bar">
+        <button id="btn-play" class="btn btn-secondary btn-sm">Play</button>
+        <input id="scrubber" class="scrubber" type="range" min="0" max="100" step="0.01" value="0" />
+        <span id="time-display" class="time-display">0:00.0 / 0:00.0</span>
+      </div>
+    </section>
+
+    <!-- RIGHT: CAPTION TIMELINE EDITOR -->
+    <aside class="panel panel-right">
+      <div class="cue-header">
+        <div>
+          <div class="group-title" style="margin:0">Caption Timeline</div>
+          <div class="panel-hint" style="margin:2px 0 0">Click word chips to toggle highlight color</div>
+        </div>
+        <button id="btn-add-cue" class="btn btn-secondary btn-sm">+ Add Cue</button>
+      </div>
+      <div id="cue-list" class="cue-list"></div>
+    </aside>
+  </main>
+
+  <script type="module" src="/public/app.js"></script>
+</body>
+</html>

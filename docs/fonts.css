@@ -1,0 +1,8 @@
+
+@font-face { font-family: 'Montserrat'; font-weight: 900; font-style: normal; src: url('./fonts/montserrat-900-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Montserrat'; font-weight: 900; font-style: italic; src: url('./fonts/montserrat-900-italic.woff2') format('woff2'); }
+@font-face { font-family: 'Anton'; font-weight: 400; font-style: normal; src: url('./fonts/anton-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Bebas Neue'; font-weight: 400; font-style: normal; src: url('./fonts/bebas-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Poppins'; font-weight: 800; font-style: normal; src: url('./fonts/poppins-800-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Poppins'; font-weight: 900; font-style: normal; src: url('./fonts/poppins-900-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Poppins'; font-weight: 900; font-style: italic; src: url('./fonts/poppins-900-italic.woff2') format('woff2'); }

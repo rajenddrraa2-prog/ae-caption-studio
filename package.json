@@ -1,0 +1,21 @@
+{
+  "name": "ae-captions",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "build:pages": "node scripts/build-pages.mjs",
+    "preview": "node preview-server.mjs"
+  },
+  "dependencies": {
+    "@fontsource/anton": "^5.3.1",
+    "@fontsource/bebas-neue": "^5.3.1",
+    "@fontsource/montserrat": "^5.3.1",
+    "@fontsource/poppins": "^5.3.1",
+    "@remotion/install-whisper-cpp": "^4.0.549",
+    "ffmpeg-static": "^5.3.0",
+    "ffprobe-static": "^3.1.0",
+    "playwright-core": "^1.65.2"
+  }
+}

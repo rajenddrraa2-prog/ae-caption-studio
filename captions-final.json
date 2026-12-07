@@ -1,0 +1,277 @@
+[
+  {
+    "speaker": "speed",
+    "accent": "coral",
+    "tilt": -2.2,
+    "startMs": 550,
+    "endMs": 1850,
+    "words": [
+      { "text": "OHHH!!", "startMs": 550, "endMs": 1850, "highlight": true }
+    ]
+  },
+  {
+    "speaker": "crowd",
+    "accent": "gold",
+    "tilt": 1.8,
+    "startMs": 3200,
+    "endMs": 4250,
+    "words": [
+      { "text": "WOOO!!", "startMs": 3200, "endMs": 4250, "highlight": true }
+    ]
+  },
+  {
+    "speaker": "unc",
+    "accent": "cyan",
+    "tilt": -1.5,
+    "startMs": 4800,
+    "endMs": 5650,
+    "words": [
+      { "text": "SPEED!!", "startMs": 4800, "endMs": 5650, "highlight": true }
+    ]
+  },
+  {
+    "speaker": "unc",
+    "accent": "coral",
+    "tilt": 1.5,
+    "startMs": 6050,
+    "endMs": 7550,
+    "words": [
+      { "text": "I", "startMs": 6050, "endMs": 6350 },
+      { "text": "MISS", "startMs": 6350, "endMs": 6950, "highlight": true },
+      { "text": "YOU!!", "startMs": 6950, "endMs": 7550 }
+    ]
+  },
+  {
+    "speaker": "unc",
+    "accent": "coral",
+    "tilt": -1.8,
+    "startMs": 7700,
+    "endMs": 9700,
+    "words": [
+      { "text": "I", "startMs": 7700, "endMs": 8150 },
+      { "text": "LOVE", "startMs": 8150, "endMs": 8850, "highlight": true },
+      { "text": "YOU!!", "startMs": 8850, "endMs": 9700 }
+    ]
+  },
+  {
+    "speaker": "unc",
+    "accent": "lime",
+    "tilt": 1.4,
+    "startMs": 10000,
+    "endMs": 11350,
+    "words": [
+      { "text": "GOOSE!", "startMs": 10000, "endMs": 10450, "highlight": true },
+      { "text": "WHERE'S", "startMs": 10450, "endMs": 10750 },
+      { "text": "THE", "startMs": 10750, "endMs": 10950 },
+      { "text": "GOOSE?!", "startMs": 10950, "endMs": 11350, "highlight": true }
+    ]
+  },
+  {
+    "speaker": "unc",
+    "accent": "gold",
+    "tilt": -2.0,
+    "startMs": 11850,
+    "endMs": 12650,
+    "words": [
+      { "text": "GOOSE!!", "startMs": 11850, "endMs": 12650, "highlight": true }
+    ]
+  },
+  {
+    "speaker": "speed",
+    "accent": "lime",
+    "tilt": 2.2,
+    "startMs": 12800,
+    "endMs": 13650,
+    "words": [
+      { "text": "YES", "startMs": 12800, "endMs": 13150, "highlight": true },
+      { "text": "SIR!!", "startMs": 13150, "endMs": 13650, "highlight": true }
+    ]
+  },
+  {
+    "speaker": "unc",
+    "accent": "cyan",
+    "tilt": -1.4,
+    "startMs": 14050,
+    "endMs": 15450,
+    "words": [
+      { "text": "SPEED,", "startMs": 14050, "endMs": 14450 },
+      { "text": "EAT", "startMs": 14450, "endMs": 14780, "highlight": true },
+      { "text": "IT!", "startMs": 14780, "endMs": 15050 },
+      { "text": "EAT IT!", "startMs": 15050, "endMs": 15450, "highlight": true }
+    ]
+  },
+  {
+    "speaker": "unc",
+    "accent": "gold",
+    "tilt": 1.6,
+    "startMs": 15750,
+    "endMs": 17500,
+    "words": [
+      { "text": "ROAST", "startMs": 15750, "endMs": 16200 },
+      { "text": "GOOSE,", "startMs": 16200, "endMs": 16750, "highlight": true },
+      { "text": "DELICIOUS!", "startMs": 16750, "endMs": 17500, "highlight": true }
+    ]
+  },
+  {
+    "speaker": "speed",
+    "accent": "lime",
+    "tilt": -1.8,
+    "startMs": 17580,
+    "endMs": 20200,
+    "words": [
+      { "text": "YES", "startMs": 17580, "endMs": 17950 },
+      { "text": "SIR,", "startMs": 17950, "endMs": 18400, "highlight": true },
+      { "text": "OKAY,", "startMs": 18700, "endMs": 19350 },
+      { "text": "YES SIR!", "startMs": 19350, "endMs": 20200, "highlight": true }
+    ]
+  },
+  {
+    "speaker": "speed",
+    "accent": "gold",
+    "tilt": 2.0,
+    "startMs": 26400,
+    "endMs": 28050,
+    "words": [
+      { "text": "HAHA,", "startMs": 26400, "endMs": 27200 },
+      { "text": "YEAH!!", "startMs": 27200, "endMs": 28050, "highlight": true }
+    ]
+  },
+  {
+    "speaker": "speed",
+    "accent": "gold",
+    "tilt": -1.6,
+    "startMs": 28450,
+    "endMs": 29050,
+    "words": [
+      { "text": "YEAH!", "startMs": 28450, "endMs": 29050, "highlight": true }
+    ]
+  },
+  {
+    "speaker": "speed",
+    "accent": "gold",
+    "tilt": 1.4,
+    "startMs": 29200,
+    "endMs": 30800,
+    "words": [
+      { "text": "SHOW", "startMs": 29200, "endMs": 29650 },
+      { "text": "LOVE!", "startMs": 29650, "endMs": 30100, "highlight": true },
+      { "text": "SHOW LOVE!", "startMs": 30100, "endMs": 30800, "highlight": true }
+    ]
+  },
+  {
+    "speaker": "speed",
+    "accent": "gold",
+    "tilt": -1.5,
+    "startMs": 31380,
+    "endMs": 32280,
+    "words": [
+      { "text": "HELLO,", "startMs": 31380, "endMs": 31780 },
+      { "text": "I'M", "startMs": 31780, "endMs": 31980 },
+      { "text": "UNC.", "startMs": 31980, "endMs": 32280, "highlight": true }
+    ]
+  },
+  {
+    "speaker": "unc",
+    "accent": "cyan",
+    "tilt": 1.6,
+    "startMs": 32300,
+    "endMs": 32780,
+    "words": [
+      { "text": "HELLO.", "startMs": 32300, "endMs": 32780, "highlight": true }
+    ]
+  },
+  {
+    "speaker": "speed",
+    "accent": "gold",
+    "tilt": -1.6,
+    "startMs": 32800,
+    "endMs": 33400,
+    "words": [
+      { "text": "I'M", "startMs": 32800, "endMs": 33050 },
+      { "text": "UNC.", "startMs": 33050, "endMs": 33400, "highlight": true }
+    ]
+  },
+  {
+    "speaker": "unc",
+    "accent": "cyan",
+    "tilt": 1.6,
+    "startMs": 33450,
+    "endMs": 34150,
+    "words": [
+      { "text": "I'M", "startMs": 33450, "endMs": 33750 },
+      { "text": "UNC.", "startMs": 33750, "endMs": 34150, "highlight": true }
+    ]
+  },
+  {
+    "speaker": "speed",
+    "accent": "gold",
+    "tilt": -1.4,
+    "startMs": 34200,
+    "endMs": 35580,
+    "words": [
+      { "text": "I", "startMs": 34200, "endMs": 34450 },
+      { "text": "MISS", "startMs": 34450, "endMs": 34800, "highlight": true },
+      { "text": "YOU", "startMs": 34800, "endMs": 35080 },
+      { "text": "GUYS.", "startMs": 35080, "endMs": 35580 }
+    ]
+  },
+  {
+    "speaker": "unc",
+    "accent": "cyan",
+    "tilt": 1.4,
+    "startMs": 35650,
+    "endMs": 36900,
+    "words": [
+      { "text": "I", "startMs": 35650, "endMs": 35880 },
+      { "text": "MISS", "startMs": 35880, "endMs": 36220, "highlight": true },
+      { "text": "YOU", "startMs": 36220, "endMs": 36500 },
+      { "text": "GUYS.", "startMs": 36500, "endMs": 36900 }
+    ]
+  },
+  {
+    "speaker": "speed",
+    "accent": "coral",
+    "tilt": -1.8,
+    "startMs": 36980,
+    "endMs": 37950,
+    "words": [
+      { "text": "ON", "startMs": 36980, "endMs": 37220 },
+      { "text": "YOUTUBE.", "startMs": 37220, "endMs": 37950, "highlight": true }
+    ]
+  },
+  {
+    "speaker": "unc",
+    "accent": "coral",
+    "tilt": 1.8,
+    "startMs": 38080,
+    "endMs": 39180,
+    "words": [
+      { "text": "ON", "startMs": 38080, "endMs": 38400 },
+      { "text": "YOUTUBE.", "startMs": 38400, "endMs": 39180, "highlight": true }
+    ]
+  },
+  {
+    "speaker": "speed",
+    "accent": "lime",
+    "tilt": -1.5,
+    "startMs": 39220,
+    "endMs": 40080,
+    "words": [
+      { "text": "THERE", "startMs": 39220, "endMs": 39550 },
+      { "text": "YOU", "startMs": 39550, "endMs": 39780 },
+      { "text": "GO.", "startMs": 39780, "endMs": 40080, "highlight": true }
+    ]
+  },
+  {
+    "speaker": "speed",
+    "accent": "lime",
+    "tilt": 1.8,
+    "startMs": 40120,
+    "endMs": 40700,
+    "words": [
+      { "text": "THERE", "startMs": 40120, "endMs": 40350 },
+      { "text": "WE", "startMs": 40350, "endMs": 40500 },
+      { "text": "GO!!", "startMs": 40500, "endMs": 40700, "highlight": true }
+    ]
+  }
+]
