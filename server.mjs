@@ -17,6 +17,13 @@ await fsp.mkdir(UPLOAD_DIR, { recursive: true });
 await fsp.mkdir(EXPORT_DIR, { recursive: true });
 await fsp.mkdir(JOBS_DIR, { recursive: true });
 
+process.on('unhandledRejection', (err) => {
+  console.error('Unhandled rejection:', err);
+});
+process.on('uncaughtException', (err) => {
+  console.error('Uncaught exception:', err);
+});
+
 const videos = new Map();
 const jobs = new Map();
 

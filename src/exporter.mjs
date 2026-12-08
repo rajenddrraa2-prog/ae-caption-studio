@@ -9,7 +9,7 @@ import { VIDEO_GRADES, getPulseTimesMs } from '../public/caption-engine.js';
 
 const EDGE_PATH = 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe';
 
-export function buildVideoFilterChain({ width, height, captions, style }) {
+export function buildVideoFilterChain({ width, height, fps = 30, captions, style }) {
   const filters = [];
 
   if (style.cameraPulse && captions?.length) {
@@ -18,11 +18,12 @@ export function buildVideoFilterChain({ width, height, captions, style }) {
       const terms = pulses.map((ms) => {
         const s = (ms / 1000).toFixed(3);
         const e = (ms / 1000 + 0.26).toFixed(3);
-        return `between(t\\,${s}\\,${e})*sin((t-${s})/0.26*PI)`;
+        return `between(in_time\\,${s}\\,${e})*sin((in_time-${s})/0.26*PI)`;
       });
       const zoomExpr = `1+0.036*(${terms.join('+')})`;
-      filters.push(`scale=w='trunc(iw*(${zoomExpr})/2)*2':h='trunc(ih*(${zoomExpr})/2)*2':eval=frame:flags=bilinear`);
-      filters.push(`crop=${width}:${height}:(iw-ow)/2:(ih-oh)/2`);
+      filters.push(
+        `zoompan=z='${zoomExpr}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=${width}x${height}:fps=${fps}`,
+      );
     }
   }
 
@@ -52,7 +53,8 @@ export async function exportCaptionedVideo({ videoPath, outputPath, captions, st
   const width = meta.width;
   const height = meta.height;
   const fps = meta.fps || 30;
-  const totalFrames = Math.max(1, Math.round(meta.duration * fps));
+  const overlayFps = Math.min(fps, 30);
+  const totalOverlayFrames = Math.max(1, Math.round(meta.duration * overlayFps));
 
   const overlayHeight = Math.min(height, Math.max(320, Math.round(height * 0.36)));
   const centerPx = Math.round(((style.positionY ?? 79) / 100) * height);
@@ -128,7 +130,7 @@ export async function exportCaptionedVideo({ videoPath, outputPath, captions, st
     await page.evaluate(() => window.renderAt(-10000));
     const blankPng = await page.screenshot({ type: 'png', omitBackground: true });
 
-    const videoEffects = buildVideoFilterChain({ width, height, captions, style });
+    const videoEffects = buildVideoFilterChain({ width, height, fps, captions, style });
     const baseLabel = videoEffects.length ? '[fxv]' : '[0:v]';
     const filterParts = [];
     if (videoEffects.length) {
@@ -141,7 +143,7 @@ export async function exportCaptionedVideo({ videoPath, outputPath, captions, st
       '-i', videoPath,
       '-f', 'image2pipe',
       '-vcodec', 'png',
-      '-r', String(fps),
+      '-r', String(overlayFps),
       '-i', '-',
       '-filter_complex', filterParts.join(';'),
       '-map', '[outv]',
@@ -156,37 +158,57 @@ export async function exportCaptionedVideo({ videoPath, outputPath, captions, st
 
     const ffmpeg = spawn(ffmpegPath, ffmpegArgs, { stdio: ['pipe', 'ignore', 'pipe'] });
     let stderr = '';
+    let ffmpegError = null;
+    let ffmpegExited = false;
     ffmpeg.stderr.on('data', (d) => (stderr += d.toString()));
+    ffmpeg.stdin.on('error', () => {});
 
     const ffmpegDone = new Promise((resolve, reject) => {
       ffmpeg.on('close', (code) => {
+        ffmpegExited = true;
         if (code === 0) resolve();
-        else reject(new Error(`FFmpeg failed (code ${code}): ${stderr.slice(-1000)}`));
+        else {
+          ffmpegError = new Error(`FFmpeg failed (code ${code}): ${stderr.slice(-1000)}`);
+          reject(ffmpegError);
+        }
       });
     });
+    // Prevent unhandled rejection if ffmpeg fails mid-loop
+    ffmpegDone.catch(() => {});
 
-    for (let frame = 0; frame < totalFrames; frame++) {
-      const tMs = Math.round((frame / fps) * 1000);
+    for (let frame = 0; frame < totalOverlayFrames; frame++) {
+      if (ffmpegExited) break;
+      const tMs = Math.round((frame / overlayFps) * 1000);
       const active = await page.evaluate((ms) => window.renderAt(ms), tMs);
       const pngBuf = active
         ? await page.screenshot({ type: 'png', omitBackground: true })
         : blankPng;
 
+      if (ffmpegExited) break;
       if (!ffmpeg.stdin.write(pngBuf)) {
-        await new Promise((r) => ffmpeg.stdin.once('drain', r));
+        await new Promise((r) => {
+          const onDrain = () => { cleanup(); r(); };
+          const onClose = () => { cleanup(); r(); };
+          const cleanup = () => {
+            ffmpeg.stdin.off('drain', onDrain);
+            ffmpeg.off('close', onClose);
+          };
+          ffmpeg.stdin.once('drain', onDrain);
+          ffmpeg.once('close', onClose);
+        });
       }
 
-      if (frame % 25 === 0 || frame === totalFrames - 1) {
-        const pct = Math.min(98, 5 + Math.round(((frame + 1) / totalFrames) * 93));
+      if (frame % 25 === 0 || frame === totalOverlayFrames - 1) {
+        const pct = Math.min(98, 5 + Math.round(((frame + 1) / totalOverlayFrames) * 93));
         onProgress?.({
           stage: 'rendering',
           pct,
-          message: `Rendering captions & AE effects (${frame + 1}/${totalFrames})...`,
+          message: `Rendering captions & AE effects (${frame + 1}/${totalOverlayFrames})...`,
         });
       }
     }
 
-    ffmpeg.stdin.end();
+    if (!ffmpegExited) ffmpeg.stdin.end();
     onProgress?.({ stage: 'finalizing', pct: 99, message: 'Finalizing MP4 container...' });
     await ffmpegDone;
     onProgress?.({ stage: 'done', pct: 100, message: 'Export complete!' });
